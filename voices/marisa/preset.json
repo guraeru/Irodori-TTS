@@ -1,0 +1,65 @@
+{
+  "status": "adopted",
+  "final_adoption": true,
+  "voice_id": "marisa",
+  "display_name": "霧雨魔理沙",
+  "description": "17歳くらいの明るく自然な少女の声。ややボーイッシュで芯があり、自由奔放で負けず嫌い。堂々と元気に話す。",
+  "name": "霧雨魔理沙（採用）",
+  "preset_version": "1.0.1",
+  "created_at": "2026-12-03",
+  "selected_from": {
+    "run": "C:\\Users\\Phant\\Documents\\Irodori-TTS\\outputs\\candidate_auditions\\marisa_age17_conf_2026-12-03_2156",
+    "campaign": "voices/marisa_candidate/age17_confidence.json",
+    "candidate_id": "T1c",
+    "candidate_name": "T1原文＋1行目参照",
+    "variant": "v1",
+    "seed": 20261201,
+    "used_seeds": [
+      20261201,
+      20261201,
+      20261201,
+      20261201,
+      20261201
+    ],
+    "file": "short/T1c_v1_20261201.wav",
+    "duration_seconds": 27.68,
+    "metrics": {
+      "f0": 313.7,
+      "centroid": 1129.8
+    }
+  },
+  "caption": "17歳くらいの明るく自然な少女の声。若々しい透明感と適度な柔らかさがあり、発声には芯がある。自由奔放で負けず嫌い、自信家で好奇心旺盛。少しいたずらっぽく、物怖じしない快活な話し方。親しみやすく、歯切れのよい発音で、「だぜ」「なのぜ」といった語尾も自然に発声する。過度に男性的な声、幼い萌え声、ギャル風の口調、強いハスキー声は避ける。自然な十代後半の少女らしさと、勝ち気な魔法使いらしい個性を両立させる。",
+  "seed": 20261201,
+  "seed_rule": "各文の seed = seed_base + 行番号 x 0",
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 3.5,
+    "cfg_scale_speaker": 5.0,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.35,
+    "seed_stride": 0,
+    "chunk_chars": 90,
+    "conditioning": "VoiceDesign + optional speaker reference"
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim",
+    "base_checkpoint": "Aratako/Irodori-TTS-v4.1-Small"
+  },
+  "speaker_reference": "reference/marisa_line1_ref.wav",
+  "reference_duration_seconds": 5.2,
+  "reference_sha256": "b7423c1e72d47f5a1667ffda2633fe7589499973a46dd79d3a83d445e51e46bf",
+  "notes": [
+    "試聴ページで選ばれた候補を確定したもの。",
+    "既定声（default_voice_id）は変更していない。",
+    "参照WAVは話者条件付け用の音声のコピー（元ファイルは不変）。"
+  ]
+}

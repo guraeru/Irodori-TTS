@@ -1,0 +1,113 @@
+{
+  "campaign_id": "koishi_stabilize",
+  "version": "koishi-stabilize-1",
+  "status": "draft",
+  "save_lines": true,
+  "note": "こいしの読み上げ品質ばらつきを、seedの扱いと参照音声（話者条件付け）で切り分ける。caption・モデル・生成パラメータ・セリフは共通。",
+  "character": {
+    "name": "古明地こいし（安定化検証）",
+    "motif": "東方Project 古明地こいし",
+    "concept": "N4のcaptionとseedを固定し、行ごとseedの有無と参照音声の有無だけを変えて、読み上げごとの声質ばらつきを比較する。",
+    "note": "古明地こいしはモチーフであり、実在人物の声の複製ではない。",
+    "avoid": [
+      "行ごとに声質が入れ替わること",
+      "甲高く耳に刺さる高音",
+      "機械的なイントネーション"
+    ]
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim",
+    "base_checkpoint": "Aratako/Irodori-TTS-v4.1-Small"
+  },
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 3.5,
+    "cfg_scale_speaker": 5.0,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.4,
+    "seed_stride": 0,
+    "conditioning": "VoiceDesign + optional speaker reference"
+  },
+  "seeds": [20261130],
+  "kinds": ["emotion", "reading"],
+  "scripts": {
+    "emotion": [
+      "おはよう！今日はいい天気だね。何して遊ぶ？",
+      "わぁ、これ欲しかったやつだ！ありがとう、すっごく嬉しい！",
+      "ねぇ、後ろからそーっと近づいて……わっ！……えへへ、引っかかった？",
+      "えっ、本当に？うそ、そんなことあるんだ！",
+      "むぅ……また約束忘れたの？ひょっとして、わざと？",
+      "……そっか。少しだけ、寂しいな。でも、平気だよ。",
+      "ねぇ、月ってたまに裏返ってるように見えない？……見えない？ふふ、そういうものかもね。",
+      "そこだよっ！……それじゃあ、本気でいくね！えいっ！",
+      "ふふっ、なんだかおかしいね。つい笑っちゃう。",
+      "あはははっ！だめ、おなか痛い！もう一回言って！"
+    ],
+    "reading": [
+      "朝の森は静かで、木の葉の間から光が差し込んでいる。",
+      "私はかばんから小さな瓶を取り出して、中の粉をそっと手のひらに乗せた。",
+      "風が吹くたびに、きらきらとした粒が光を受けて舞い上がる。",
+      "うまくいけば、今日の実験はいい結果になるはずだ。",
+      "焦らずに、一つずつ手順を確かめながら進めよう。",
+      "失敗しても、それはそれで次の発見につながる。",
+      "さて、準備はできた。ゆっくりと息を整えて、魔法を唱える。"
+    ]
+  },
+  "comparison": [
+    {
+      "label": "霧雨魔理沙（T1c 採用音声・通常会話）",
+      "path": "outputs/candidate_auditions/marisa_age17_conf_2026-12-03_2156/short/T1c_v1_20261201.wav",
+      "group": "marisa",
+      "note": "比較用。別キャラクターのため参考程度。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "K0",
+      "name": "現行：参照なし・seed固定",
+      "intent": "現在のこいしと同じ条件。全行seed 20261130。",
+      "generation": { "seed_stride": 0 },
+      "captions": {
+        "v1": "明るく愛嬌のある少女の声。無邪気で好奇心旺盛、いたずらっぽく楽しそうに話す。軽やかで弾力のある発声。ときどき不思議で、つかみどころのない間が混じる。"
+      }
+    },
+    {
+      "id": "K1",
+      "name": "参照なし・行ごとseed",
+      "intent": "seedを行ごとにずらす（20261130, 20261131, …）。seedが原因かを確認。",
+      "generation": { "seed_stride": 1 },
+      "captions": {
+        "v1": "明るく愛嬌のある少女の声。無邪気で好奇心旺盛、いたずらっぽく楽しそうに話す。軽やかで弾力のある発声。ときどき不思議で、つかみどころのない間が混じる。"
+      }
+    },
+    {
+      "id": "K2",
+      "name": "参照音声あり・seed固定",
+      "intent": "N4の採用音声（39秒）を話者条件に使用。全行同じseed。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/koishi_candidate_n4/reference/N4_full_20261130.wav",
+      "captions": {
+        "v1": "明るく愛嬌のある少女の声。無邪気で好奇心旺盛、いたずらっぽく楽しそうに話す。軽やかで弾力のある発声。ときどき不思議で、つかみどころのない間が混じる。"
+      }
+    },
+    {
+      "id": "K3",
+      "name": "参照音声あり・行ごとseed",
+      "intent": "参照音声に加えて行ごとにseedをずらす。",
+      "generation": { "seed_stride": 1 },
+      "ref_wav": "voices/koishi_candidate_n4/reference/N4_full_20261130.wav",
+      "captions": {
+        "v1": "明るく愛嬌のある少女の声。無邪気で好奇心旺盛、いたずらっぽく楽しそうに話す。軽やかで弾力のある発声。ときどき不思議で、つかみどころのない間が混じる。"
+      }
+    }
+  ]
+}

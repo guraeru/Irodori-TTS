@@ -1,0 +1,107 @@
+{
+  "campaign_id": "marisa_stabilize",
+  "version": "marisa-stabilize-1",
+  "status": "draft",
+  "save_lines": true,
+  "note": "F / v1 / seed 20261201 の行内トーン揺れを抑える検証。caption・モデル・生成パラメータ・セリフ・seedは共通で、seedの固定方法と参照音声条件だけを変える。",
+  "character": {
+    "name": "霧雨魔理沙（F/v1 安定化検証）",
+    "motif": "東方Project 霧雨魔理沙",
+    "concept": "F / v1 のcaptionを固定し、行ごとの声質揺れを抑える条件を比較する。基準は現行（行ごとseed）。参照音声は基準音声の3行目（12.06〜16.74秒）を使用。",
+    "note": "霧雨魔理沙はモチーフであり、実在人物の声の複製ではない。",
+    "avoid": [
+      "過度に男性的な声",
+      "幼すぎる声",
+      "作り込まれた可愛い声",
+      "耳に刺さる高音",
+      "行ごとに声質が入れ替わること"
+    ]
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim",
+    "base_checkpoint": "Aratako/Irodori-TTS-v4.1-Small"
+  },
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 3.5,
+    "cfg_scale_speaker": 5.0,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.35,
+    "seed_stride": 1,
+    "conditioning": "VoiceDesign (text + caption)"
+  },
+  "seeds": [20261201],
+  "kinds": ["short"],
+  "scripts": {
+    "short": [
+      "よう！ 今日は何をするんだ？ 私も付き合ってやるぜ！",
+      "なるほどな。そういう考え方もあるのか。面白いじゃないか！",
+      "焦らなくてもいいんだぜ。少しずつ覚えていけばいいさ。",
+      "よく頑張ったな。今日はゆっくり休むといいぜ。",
+      "魔法も勉強も、毎日の積み重ねが大事なのぜ！"
+    ]
+  },
+  "comparison": [
+    {
+      "label": "既存 F / v1 / seed 20261201（現行・行ごとseed）",
+      "path": "outputs/candidate_auditions/marisa_candidate_2026-12-03_2110/short/F_v1_20261201.wav",
+      "group": "baseline",
+      "note": "問題が起きている現行音声。行ごとにseedが 20261201〜20261205。"
+    },
+    {
+      "label": "古明地こいし（N4 採用音声・フル7文）",
+      "path": "voices/koishi_candidate_n4/reference/N4_full_20261130.wav",
+      "group": "koishi",
+      "note": "現在ブリッジが使用している採用音声。変更なし。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "B0",
+      "name": "現行：行ごとにseedをずらす",
+      "intent": "この問題が起きている条件。1行目20261201、2行目20261202…と行ごとにseedが変わる。",
+      "generation": { "seed_stride": 1 },
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S1",
+      "name": "全行seed固定（参照なし）",
+      "intent": "seedを20261201に固定。captionのみで声質をそろえる。",
+      "generation": { "seed_stride": 0 },
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "参照音声＋全行seed固定",
+      "intent": "好きな3行目の区間を参照音声（話者条件）に使い、全行を同じseedで生成。行間の声質を最も強く固定する狙い。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "参照音声＋seed固定＋textCFG 3.5",
+      "intent": "S2に加えてテキスト追従を少し強め、「いいさ」等の語尾の明瞭さを確認する。",
+      "generation": { "seed_stride": 0, "cfg_scale_text": 3.5 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    }
+  ]
+}

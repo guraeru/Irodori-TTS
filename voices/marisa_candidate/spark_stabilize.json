@@ -1,0 +1,118 @@
+{
+  "campaign_id": "marisa_spark",
+  "version": "marisa-spark-1",
+  "status": "draft",
+  "save_lines": true,
+  "note": "B0（現行・行ごとseed）を維持しつつ、S2系の安定化と落ち着き調整、マスタースパークの聴感を比較する。モデル・生成パラメータ・seedは共通。",
+  "character": {
+    "name": "霧雨魔理沙（S2系・落ち着き調整＋マスタースパーク）",
+    "motif": "東方Project 霧雨魔理沙",
+    "concept": "B0を基準に、参照音声による安定化（S2系）と、小学生っぽさを避けた落ち着いた少女の塩梅を比較する。マスタースパークの語感も同じページで確認する。",
+    "note": "霧雨魔理沙はモチーフであり、実在人物の声の複製ではない。",
+    "avoid": [
+      "小学生のような子供っぽい声",
+      "過度に男性的な声",
+      "幼すぎる声",
+      "作り込まれた可愛い声",
+      "耳に刺さる高音",
+      "行ごとに声質が入れ替わること"
+    ]
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim",
+    "base_checkpoint": "Aratako/Irodori-TTS-v4.1-Small"
+  },
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 3.5,
+    "cfg_scale_speaker": 5.0,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.35,
+    "seed_stride": 1,
+    "conditioning": "VoiceDesign + optional speaker reference"
+  },
+  "seeds": [20261201],
+  "kinds": ["short", "spark"],
+  "scripts": {
+    "short": [
+      "よう！ 今日は何をするんだ？ 私も付き合ってやるぜ！",
+      "なるほどな。そういう考え方もあるのか。面白いじゃないか！",
+      "焦らなくてもいいんだぜ。少しずつ覚えていけばいいさ。",
+      "よく頑張ったな。今日はゆっくり休むといいぜ。",
+      "魔法も勉強も、毎日の積み重ねが大事なのぜ！"
+    ],
+    "spark": [
+      "マスタースパーク！",
+      "いくぜ、マスタースパーク！",
+      "これが私の魔法だ。マスタースパーク！"
+    ]
+  },
+  "comparison": [
+    {
+      "label": "古明地こいし（N4 採用音声・フル7文）",
+      "path": "voices/koishi_candidate_n4/reference/N4_full_20261130.wav",
+      "group": "koishi",
+      "note": "現在ブリッジが使用している採用音声。変更なし。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "B0",
+      "name": "現行：行ごとにseed（基準）",
+      "intent": "比較の基準。行ごとにseedが変わる現行条件。マスタースパークの聴感もここが基準。",
+      "generation": { "seed_stride": 1 },
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "S2再現：3行目参照＋seed固定",
+      "intent": "前回良かった条件の再現。基準音声の3行目を参照に使い、全行seed固定。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S2c",
+      "name": "落ち着き寄せ（3行目参照＋seed固定）",
+      "intent": "S2の安定感はそのままに、captionを十代後半の落ち着いた少女へ。小学生っぽさを避ける。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "十代後半の落ち着いた少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。子供っぽさや小学生のような声にはならず、気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S2d",
+      "name": "落ち着き寄せ＋4行目参照",
+      "intent": "参照を落ち着いた4行目に変更。captionも十代後半。S2cとの差で「参照区間」の影響を見る。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line4_ref.wav",
+      "captions": {
+        "v1": "十代後半の落ち着いた少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。子供っぽさや小学生のような声にはならず、気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S2e",
+      "name": "落ち着き寄せ＋4行目参照＋textCFG3.5",
+      "intent": "S2dにテキスト追従強化を追加。「マスタースパーク」の語感と語尾の明瞭さを確認。",
+      "generation": { "seed_stride": 0, "cfg_scale_text": 3.5 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line4_ref.wav",
+      "captions": {
+        "v1": "十代後半の落ち着いた少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。子供っぽさや小学生のような声にはならず、気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    }
+  ]
+}

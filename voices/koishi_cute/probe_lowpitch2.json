@@ -1,0 +1,64 @@
+{
+  "version": "lowpitch-probe2",
+  "status": "probe",
+  "note": "低い声を維持しつつ、明瞭さ・抜けの良さを足して、こもらず刺さらないバランスを探す。",
+  "character": {
+    "name": "低音バランスプローブ",
+    "motif": "古明地こいし",
+    "concept": "ピッチ-5〜-12%・高域は抑えつつ明瞭さを残す。",
+    "avoid": []
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim"
+  },
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 4.5,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.4
+  },
+  "seeds": [20261130],
+  "scripts": {
+    "full": [
+      "おかえりぃ！今日もお疲れさま！",
+      "えへへ、私が何を考えてるか、当ててみて！",
+      "むぅ～、まだお仕事してるのぉ？一緒に遊ぼうよぉ！",
+      "どーんだよぉ！びっくりした？",
+      "うへへ、なんだか今日はとっても楽しいね！",
+      "大丈夫だよ。焦らなくても、一つずつ進めていけばいいんだから。",
+      "ねぇねぇ、今度のお休みはどこに行こっか？おいしいものを食べたり、知らない場所を探検したりしたいなぁ！"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "R1",
+      "name": "低い声＋明瞭・澄んだ発音",
+      "captions": {
+        "v1": "低い声の可愛らしい少女。落ち着いた声域だが、発音は明瞭で澄んでいる。やわらかい発声で、語尾は軽く跳ねる。無邪気でいたずらっぽい。"
+      }
+    },
+    {
+      "id": "R2",
+      "name": "低い声＋抜けの良い発音",
+      "captions": {
+        "v1": "低い声の少女。落ち着いた声域。声はやわらかく、抜けの良い自然な発音。好奇心旺盛で楽しそうに話す。可愛らしさは残す。"
+      }
+    },
+    {
+      "id": "R3",
+      "name": "低めの声＋明るい響き",
+      "captions": {
+        "v1": "低めの声の可愛らしい少女。落ち着いた声域で、やわらかく明るい響き。無邪気でいたずらっぽく、語尾は軽く跳ねる。"
+      }
+    }
+  ]
+}

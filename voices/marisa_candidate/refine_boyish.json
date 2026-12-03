@@ -1,0 +1,94 @@
+{
+  "version": "marisa-boyish-refine-1",
+  "status": "draft",
+  "note": "ユーザーのキャプション指定（若々しい少女・ややボーイッシュ・芯のある中音域・少しハスキー・快活で自信・親しみやすい・甘すぎない）をそのまま候補化した絞り込みセット。既定声と採用設定は変更しない。",
+  "character": {
+    "name": "霧雨魔理沙（ボーイッシュ可愛い 絞り込み）",
+    "motif": "東方Project 霧雨魔理沙",
+    "concept": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。",
+    "note": "霧雨魔理沙はモチーフであり、実在人物の声の複製ではない。",
+    "avoid": [
+      "成人男性のような低く太い声",
+      "過度に低い女性声",
+      "甘く色っぽい声",
+      "甲高く耳に刺さる高音",
+      "幼児のような声",
+      "常に叫んでいるような演技",
+      "機械的なイントネーション"
+    ]
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim",
+    "base_checkpoint": "Aratako/Irodori-TTS-v4.1-Small"
+  },
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 3.5,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.35,
+    "conditioning": "VoiceDesign (text + caption, no reference audio)"
+  },
+  "seeds": [20261201, 20261202, 20261203],
+  "kinds": ["short"],
+  "scripts": {
+    "short": [
+      "よう！ 今日は何をするんだ？ 私も付き合ってやるぜ！",
+      "なるほどな。そういう考え方もあるのか。面白いじゃないか！",
+      "焦らなくてもいいんだぜ。少しずつ覚えていけばいいさ。",
+      "よく頑張ったな。今日はゆっくり休むといいぜ。",
+      "魔法も勉強も、毎日の積み重ねが大事なのぜ！"
+    ]
+  },
+  "comparison": [
+    {
+      "label": "古明地こいし（N4 採用音声・フル7文）",
+      "path": "voices/koishi_candidate_n4/reference/N4_full_20261130.wav",
+      "group": "koishi",
+      "note": "現在ブリッジが使用している採用音声。同じモデル・同じマイク条件。"
+    },
+    {
+      "label": "こいし：日常会話",
+      "path": "outputs/candidate_n4_verification/2026-11-30_2134/emotions/01_daily.wav",
+      "group": "koishi",
+      "note": "感情検証セット（caption・パラメータはN4のまま）"
+    },
+    {
+      "label": "魔理沙 B / v2（前回のボーイッシュ候補）",
+      "path": "outputs/candidate_auditions/marisa_candidate_2026-12-03_2043/short/B_v2_20261201.wav",
+      "group": "marisa_prev",
+      "note": "前回30本のうち、ボーイッシュ寄りの代表クリップ。今回の指定との差を聴き比べる用。"
+    },
+    {
+      "label": "魔理沙 B / v1（前回のボーイッシュ候補）",
+      "path": "outputs/candidate_auditions/marisa_candidate_2026-12-03_2043/short/B_v1_20261201.wav",
+      "group": "marisa_prev",
+      "note": "前回候補。芯の強さと歯切れの参考。"
+    },
+    {
+      "label": "魔理沙 C / v1（前回のハスキー寄り候補）",
+      "path": "outputs/candidate_auditions/marisa_candidate_2026-12-03_2043/short/C_v1_20261201.wav",
+      "group": "marisa_prev",
+      "note": "前回候補。少しハスキーな質感の参考。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F",
+      "name": "指定どおり（原文）",
+      "intent": "ユーザー指定のキャプションをそのまま使用。芯のある中音域・少しハスキー・快活で自信・甘すぎない。",
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。",
+        "v2": "若々しく可愛らしい少女の声。ややボーイッシュで、芯のある中高音。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽく笑う。甘すぎず、語尾は自然に力強く言い切る。男性的に低くしない。"
+      }
+    }
+  ]
+}

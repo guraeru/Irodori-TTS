@@ -1,0 +1,119 @@
+{
+  "campaign_id": "marisa_age17",
+  "version": "marisa-age17-1",
+  "status": "draft",
+  "save_lines": true,
+  "note": "17歳くらいの自然な少女像を狙う新caption。S2 / S2c を比較基準として残し、通常5文＋スパーク4文＋朗読7文で確認する。モデル・生成パラメータ・seedは共通。",
+  "character": {
+    "name": "霧雨魔理沙（17歳イメージ・自然な少女）",
+    "motif": "東方Project 霧雨魔理沙",
+    "concept": "17歳くらいをイメージした、明るく自然な少女の声。若々しい透明感と適度な柔らかさ、芯のある発声。自由奔放で負けず嫌い、自信家で好奇心旺盛。少しいたずらっぽく物怖じしない快活な話し方。歯切れよく、「だぜ」「なのぜ」が自然。",
+    "note": "霧雨魔理沙はモチーフであり、実在人物の声の複製ではない。",
+    "avoid": [
+      "過度に男性的な声",
+      "幼い萌え声",
+      "ギャル風の口調",
+      "強いハスキー声",
+      "耳に刺さる高音",
+      "行ごとに声質が入れ替わること"
+    ]
+  },
+  "model": {
+    "hf_checkpoint": "phasefield-audio/Irodori-TTS-v4.1-Anime",
+    "codec_repo": "Aratako/Semantic-DACVAE-Japanese-32dim",
+    "base_checkpoint": "Aratako/Irodori-TTS-v4.1-Small"
+  },
+  "generation": {
+    "model_precision": "fp32",
+    "codec_precision": "fp32",
+    "num_steps": 40,
+    "t_schedule_mode": "linear",
+    "cfg_guidance_mode": "independent",
+    "cfg_scale_text": 3.0,
+    "cfg_scale_caption": 3.5,
+    "cfg_scale_speaker": 5.0,
+    "cfg_min_t": 0.5,
+    "cfg_max_t": 1.0,
+    "duration_scale": 1.0,
+    "trim_tail": true,
+    "pause_seconds": 0.35,
+    "seed_stride": 1,
+    "conditioning": "VoiceDesign + optional speaker reference"
+  },
+  "seeds": [20261201],
+  "kinds": ["short", "spark", "reading"],
+  "scripts": {
+    "short": [
+      "よう！ 今日は何をするんだ？ 私も付き合ってやるぜ！",
+      "なるほどな。そういう考え方もあるのか。面白いじゃないか！",
+      "焦らなくてもいいんだぜ。少しずつ覚えていけばいいさ。",
+      "よく頑張ったな。今日はゆっくり休むといいぜ。",
+      "魔法も勉強も、毎日の積み重ねが大事なのぜ！"
+    ],
+    "spark": [
+      "マスタースパーク！",
+      "マスタースパーーーーく！",
+      "いくぜ……マスタースパーーーーく！！",
+      "これが私の魔法だ！ マスタースパーーーーく！！"
+    ],
+    "reading": [
+      "朝の森は静かで、木の葉の間から光が差し込んでいる。",
+      "私はかばんから小さな瓶を取り出して、中の粉をそっと手のひらに乗せた。",
+      "風が吹くたびに、きらきらとした粒が光を受けて舞い上がる。",
+      "うまくいけば、今日の実験はいい結果になるはずだ。",
+      "焦らずに、一つずつ手順を確かめながら進めよう。",
+      "失敗しても、それはそれで次の発見につながる。",
+      "さて、準備はできた。ゆっくりと息を整えて、魔法を唱える。"
+    ]
+  },
+  "comparison": [
+    {
+      "label": "古明地こいし（N4 採用音声・フル7文）",
+      "path": "voices/koishi_candidate_n4/reference/N4_full_20261130.wav",
+      "group": "koishi",
+      "note": "現在ブリッジが使用している採用音声。変更なし。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "S2",
+      "name": "S2：3行目参照＋seed固定（比較基準）",
+      "intent": "前回の有力候補。比較の基準として残す。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "若々しい少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "S2c",
+      "name": "S2c：落ち着きcaption（比較基準）",
+      "intent": "前回の有力候補。小学生っぽさを避けた落ち着き寄り。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "十代後半の落ち着いた少女の声。ややボーイッシュで、芯のある中音域。少しハスキーで歯切れがよく、快活で自信に満ちている。子供っぽさや小学生のような声にはならず、気取らず親しみやすく、いたずらっぽい雰囲気がある。過度に甘くならず、語尾を自然に力強く言い切る。"
+      }
+    },
+    {
+      "id": "T1",
+      "name": "新caption：17歳・自然な少女（原文）",
+      "intent": "ユーザー指定の新captionをそのまま使用。17歳くらい、自然な十代後半、幼い萌え声・ギャル風・強いハスキーを回避。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "17歳くらいの明るく自然な少女の声。若々しい透明感と適度な柔らかさがあり、発声には芯がある。自由奔放で負けず嫌い、自信家で好奇心旺盛。少しいたずらっぽく、物怖じしない快活な話し方。親しみやすく、歯切れのよい発音で、「だぜ」「なのぜ」といった語尾も自然に発声する。過度に男性的な声、幼い萌え声、ギャル風の口調、強いハスキー声は避ける。自然な十代後半の少女らしさと、勝ち気な魔法使いらしい個性を両立させる。"
+      }
+    },
+    {
+      "id": "T2",
+      "name": "新caption：17歳・落ち着き寄り（微調整）",
+      "intent": "T1をベースに、落ち着きと勝ち気さのバランスを少しだけ落ち着き側へ。",
+      "generation": { "seed_stride": 0 },
+      "ref_wav": "voices/marisa_candidate/reference/marisa_line3_ref.wav",
+      "captions": {
+        "v1": "17歳くらいの明るく落ち着いた少女の声。若々しい透明感と適度な柔らかさがあり、発声には芯がある。自由奔放で負けず嫌い、自信家で好奇心旺盛。少しいたずらっぽく、物怖じしない快活な話し方。親しみやすく、歯切れのよい発音で、「だぜ」「なのぜ」といった語尾も自然に発声する。幼い萌え声、ギャル風の口調、強いハスキー声、過度に男性的な声は避ける。自然な十代後半の少女らしさを保ち、落ち着きと勝ち気さを両立させる。"
+      }
+    }
+  ]
+}
