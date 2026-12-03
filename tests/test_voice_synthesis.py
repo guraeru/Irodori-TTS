@@ -119,6 +119,27 @@ class ReferenceConditioningTest(unittest.TestCase):
         self.assertIsNone(runtime.requests[0].ref_wav)
         self.assertTrue(runtime.requests[0].no_ref)
 
+    def test_short_text_skips_reference_and_uses_short_duration(self) -> None:
+        profile = _profile()
+        profile.reference_wav = Path("ref.wav")
+        profile.reference_min_chars = 10
+        profile.short_text_duration_scale = 1.0
+        profile.generation["duration_scale"] = 0.9
+
+        runtime = FakeRuntime()
+        synthesize(runtime, profile, "ちゅっ", None, "wav")
+        short = runtime.requests[0]
+        self.assertIsNone(short.ref_wav)
+        self.assertTrue(short.no_ref)
+        self.assertEqual(short.duration_scale, 1.0)
+
+        runtime = FakeRuntime()
+        synthesize(runtime, profile, "これは十分に長い文章です。", None, "wav")
+        long = runtime.requests[0]
+        self.assertEqual(long.ref_wav, "ref.wav")
+        self.assertFalse(long.no_ref)
+        self.assertEqual(long.duration_scale, 0.9)
+
     def test_ogg_format_returns_opus_container(self) -> None:
         output = synthesize(FakeRuntime(), _profile(), "短い文。", None, "ogg")
         self.assertEqual(output.content_type, "audio/ogg")

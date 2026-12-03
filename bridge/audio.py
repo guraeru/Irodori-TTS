@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import io
+import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -14,6 +16,19 @@ import soundfile as sf
 import torch
 
 FFMPEG_FALLBACK = r"C:\ProgramData\chocolatey\bin\ffmpeg.exe"
+
+
+def _no_window_kwargs() -> dict:
+    """Prevent a console window when spawning ffmpeg from a GUI process."""
+    if sys.platform != "win32":
+        return {}
+    startupinfo = subprocess.STARTUPINFO()
+    startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    startupinfo.wShowWindow = subprocess.SW_HIDE
+    return {
+        "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+        "startupinfo": startupinfo,
+    }
 
 
 @dataclass
@@ -42,10 +57,28 @@ def _wav_bytes(audio: np.ndarray, sr: int) -> bytes:
     return buffer.getvalue()
 
 
+def _chocolatey_ffmpeg() -> str | None:
+    root = Path(os.environ.get("ChocolateyInstall", r"C:\ProgramData\chocolatey")) / "lib" / "ffmpeg"
+    for candidate in root.glob("tools/*/bin/ffmpeg.exe"):
+        if candidate.is_file():
+            return str(candidate)
+    return None
+
+
 def _ffmpeg_binary() -> str | None:
     found = shutil.which("ffmpeg")
     if found:
+        candidate = Path(found)
+        # Chocolatey's bin/ffmpeg.exe is a shim; prefer the real executable so
+        # CREATE_NO_WINDOW is applied to the process that actually runs.
+        if candidate.parent.parent.name.lower() == "chocolatey":
+            real = _chocolatey_ffmpeg()
+            if real is not None:
+                return real
         return found
+    real = _chocolatey_ffmpeg()
+    if real is not None:
+        return real
     return FFMPEG_FALLBACK if Path(FFMPEG_FALLBACK).is_file() else None
 
 
@@ -69,6 +102,7 @@ def _ffmpeg_encode(
                  "-i", str(source), *codec_args, str(target)],
                 check=True,
                 capture_output=True,
+                **_no_window_kwargs(),
             )
             return target.read_bytes()
     except Exception:  # noqa: BLE001

@@ -65,7 +65,9 @@ class ProductionRegistryTest(unittest.TestCase):
         self.assertEqual(entry.profile.seed, payload["seed"])
         self.assertEqual(entry.profile.generation.get("seed_stride"), 0)
         self.assertEqual(entry.profile.chunk_chars, 90)
-        self.assertEqual(entry.preset_version, "1.0.1")
+        self.assertEqual(entry.profile.reference_min_chars, 30)
+        self.assertEqual(entry.profile.short_text_duration_scale, 1.0)
+        self.assertEqual(entry.preset_version, "1.0.2")
         self.assertIsNotNone(entry.profile.reference_wav)
         assert entry.profile.reference_wav is not None
         self.assertTrue(entry.profile.reference_wav.is_file())
@@ -76,7 +78,7 @@ class ProductionRegistryTest(unittest.TestCase):
         entry = registry.default_entry
         payload = json.loads(entry.preset_path.read_text(encoding="utf-8"))
         assert entry.profile is not None
-        self.assertEqual(entry.preset_version, "1.2.0")
+        self.assertEqual(entry.preset_version, "1.2.1")
         self.assertEqual(entry.profile.caption, payload["caption"])
         self.assertEqual(entry.profile.seed, payload["seed"])
         self.assertEqual(entry.profile.generation, payload["generation"])
@@ -91,6 +93,8 @@ class ProductionRegistryTest(unittest.TestCase):
         self.assertEqual(entry.profile.generation.get("seed_stride", 0), 0)
         self.assertEqual(entry.profile.generation.get("duration_scale"), 0.9)
         self.assertEqual(entry.profile.chunk_chars, 90)
+        self.assertEqual(entry.profile.reference_min_chars, 30)
+        self.assertEqual(entry.profile.short_text_duration_scale, 1.0)
 
     def test_legacy_n4_reference_metadata_is_not_conditioning(self) -> None:
         # The N4 preset has ``reference_wav`` for documentation only. It must not

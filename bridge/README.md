@@ -81,10 +81,10 @@ scripts\stop_bridge.bat
   "voice": {
     "registered": true,
     "voice_id": "koishi",
-    "name": "こいし（理想声参照・安定化 v1.2.0）",
+    "name": "こいし（理想声参照・安定化 v1.2.1）",
     "display_name": "古明地こいし",
     "preset": "voices/koishi/preset.json",
-    "preset_version": "1.2.0",
+    "preset_version": "1.2.1",
     "reference": "voices/koishi/reference/koishi_ideal_mid8.wav",
     "seed": 20261130
   },
@@ -120,7 +120,7 @@ scripts\stop_bridge.bat
       "display_name": "古明地こいし",
       "description": "明るく愛嬌のある少女の声。…",
       "status": "adopted",
-      "preset_version": "1.2.0",
+      "preset_version": "1.2.1",
       "is_default": true
     },
     {
@@ -128,7 +128,7 @@ scripts\stop_bridge.bat
       "display_name": "霧雨魔理沙",
       "description": "17歳くらいの明るく自然な少女の声。…",
       "status": "adopted",
-      "preset_version": "1.0.1",
+      "preset_version": "1.0.2",
       "is_default": false
     }
   ]
@@ -225,7 +225,7 @@ scripts\stop_bridge.bat
       "display_name": "古明地こいし",
       "description": "…",
       "status": "adopted",
-      "preset_version": "1.2.0",
+      "preset_version": "1.2.1",
       "preset": "voices/koishi/preset.json",
       "tag": "koishi-n4"
     }
@@ -236,8 +236,10 @@ scripts\stop_bridge.bat
 - `preset` はモデル・caption・seed・生成パラメータを持つプリセットJSON。
 - `generation.chunk_chars` で1回の生成チャンク長を指定できる（既定90）。長文を1チャンクで生成するとモデルの学習上限（約30秒）に近づき、12–16kHzの金属的なノイズが増えるため、90以下を推奨。
 - `generation.duration_scale` で尺を補正できる。話者参照を使うと尺が伸びるため、こいしは0.90で理想形の約15秒を維持。
+- `generation.reference_min_chars`（既定0）を超える長さのテキストだけ話者参照を使う。短い効果音（キス音・息・笑いなど）は参照をスキップし、高域の破裂音を保つ。
+- `generation.short_text_duration_scale` は参照をスキップした短いテキストの尺補正（こいし/魔理沙は1.0）。
 - `speaker_reference` があるプリセットは、そのWAVを話者条件付けに使う（相対パスはプリセット基準）。
-  - こいし v1.2.0 は理想形セリフの4〜12秒を参照。marisa v1.0.1（T1c）も参照あり。
+  - こいし v1.2.1 は理想形セリフの4〜12秒を参照。marisa v1.0.2（T1c）も参照あり。
   - 旧N4プリセットの `reference_wav` は記録用メタ情報で、条件付けには使わない。
 - `status: adopted` のものだけが `/voices` と `/tts` で利用できる。
 - 新しいキャラクターは **プリセットJSON + registryエントリ** の追加だけで反映（コード変更・再ビルド不要、再起動のみ）。
@@ -279,3 +281,4 @@ scripts\bridge_tts_test.bat
 - 一部が金属的/通話っぽい: 長文を1チャンク（約25〜30秒）で生成すると発生しやすい。プリセットの `generation.chunk_chars` を90以下にする（既定90）。
 - 起動直後に落ちる: `logs\bridge_*.log` を確認。Tailscale未ログインだと `tailscale ip -4` が空になる。
 - ポート競合: `netstat -ano | findstr :8765` で既存プロセスを確認し、`scripts\stop_bridge.bat` で停止。
+- TTSのたびに黒いCMDが一瞬出る: ffmpegの子プロセスが原因。`bridge/audio.py` で `CREATE_NO_WINDOW` + 非表示 `STARTUPINFO` を指定し、Chocolateyのshimではなく実体の `ffmpeg.exe` を優先している。`run_bridge.bat` のコンソールは起動確認用なので、起動後に閉じてよい（常駐は `pythonw.exe`）。

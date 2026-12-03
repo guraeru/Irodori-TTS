@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -54,7 +55,9 @@ def discover_tailscale_ip() -> str:
         )
     try:
         out = subprocess.run(
-            [exe, "ip", "-4"], capture_output=True, text=True, timeout=15, check=True
+            [exe, "ip", "-4"], capture_output=True, text=True, timeout=15, check=True,
+            **({"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)}
+               if sys.platform == "win32" else {}),
         ).stdout
     except Exception as exc:  # noqa: BLE001
         raise RuntimeError(f"Could not query Tailscale IP: {exc}") from exc

@@ -16,7 +16,7 @@ import numpy as np
 
 from .tts_cache import TTSCache, profile_fingerprint, segment_cache_key
 from .text import chunk_text
-from .voice import VoiceProfile, build_sampling_request, compose_caption
+from .voice import VoiceProfile, build_sampling_request, compose_caption, use_reference_for
 
 CHUNK_PAUSE_SECONDS = 0.12
 
@@ -47,6 +47,8 @@ class _Resolved:
     caption: str
     chunks: list[str]
     key: str
+    use_reference: bool = False
+    duration_scale: float | None = None
     cache_hit: bool = False
     audio: np.ndarray | None = None
     seeds: list[int] = field(default_factory=list)
@@ -110,12 +112,20 @@ def synthesize_dialogue(
         caption = compose_caption(profile, segment.style)
         fingerprint = fingerprints.setdefault(segment.voice_id, profile_fingerprint(profile))
         key = segment_cache_key(fingerprint, segment.voice_id, segment.text, segment.style)
+        use_reference = use_reference_for(profile, segment.text)
+        duration_scale = (
+            profile.short_text_duration_scale
+            if not use_reference and profile.short_text_duration_scale is not None
+            else None
+        )
         item = _Resolved(
             segment=segment,
             profile=profile,
             caption=caption,
             chunks=chunks,
             key=key,
+            use_reference=use_reference,
+            duration_scale=duration_scale,
         )
         cached = cache.get(key)
         if cached is not None:
@@ -135,7 +145,14 @@ def synthesize_dialogue(
                 _Job(
                     resolved_index=index,
                     chunk_index=chunk_index,
-                    request=build_sampling_request(item.profile, chunk, item.caption, seed),
+                    request=build_sampling_request(
+                        item.profile,
+                        chunk,
+                        item.caption,
+                        seed,
+                        use_reference=item.use_reference,
+                        duration_scale=item.duration_scale,
+                    ),
                 )
             )
 

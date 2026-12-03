@@ -35,7 +35,7 @@ Authorization: Bearer <key>
       "display_name": "古明地こいし",
       "description": "明るく愛嬌のある少女の声。…",
       "status": "adopted",
-      "preset_version": "1.2.0",
+      "preset_version": "1.2.1",
       "is_default": true
     },
     {
@@ -43,7 +43,7 @@ Authorization: Bearer <key>
       "display_name": "霧雨魔理沙",
       "description": "17歳くらいの明るく自然な少女の声。…",
       "status": "adopted",
-      "preset_version": "1.0.1",
+      "preset_version": "1.0.2",
       "is_default": false
     }
   ]
@@ -51,7 +51,7 @@ Authorization: Bearer <key>
 ```
 
 - 返るのは `status: adopted` の音声のみ（現在は koishi と marisa）。
-- 2026-12-04: こいし v1.2.0（理想声参照＋`duration_scale=0.90`、`chunk_chars=90`）。`X-Chunks` が2以上になる場合がある。旧版音声のキャッシュは破棄する。
+- 2026-12-04: こいし v1.2.1（理想声参照＋`duration_scale=0.90`、`chunk_chars=90`、30文字未満は参照スキップ）。`X-Chunks` が2以上になる場合がある。旧版音声のキャッシュは破棄する。
 - `display_name` をUIのラベルに、`voice_id` を保存値に使う。
 - キャッシュする場合は、設定画面を開いたとき・アプリ起動時に再取得する程度でよい。
 

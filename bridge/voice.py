@@ -30,6 +30,8 @@ class VoiceProfile:
     preset_version: str = "0"
     reference_wav: Path | None = None
     chunk_chars: int = 0
+    reference_min_chars: int = 0
+    short_text_duration_scale: float | None = None
 
 
 @dataclass
@@ -74,6 +76,12 @@ def load_profile(path: Path, metadata: dict | None = None) -> VoiceProfile:
         ),
         reference_wav=reference_path,
         chunk_chars=int(generation.get("chunk_chars", 0) or 0),
+        reference_min_chars=int(generation.get("reference_min_chars", 0) or 0),
+        short_text_duration_scale=(
+            float(generation["short_text_duration_scale"])
+            if generation.get("short_text_duration_scale") is not None
+            else None
+        ),
     )
 
 
@@ -84,11 +92,28 @@ def compose_caption(profile: VoiceProfile, style: str | None) -> str:
     return f"{profile.caption} {style_text}"
 
 
+def use_reference_for(profile: VoiceProfile, text: str) -> bool:
+    """Short SFX/onomatopoeia keep their transients; long text uses the speaker reference."""
+    if profile.reference_wav is None:
+        return False
+    return len(text.strip()) >= profile.reference_min_chars
+
+
 def build_sampling_request(
-    profile: VoiceProfile, text: str, caption: str, seed: int
+    profile: VoiceProfile,
+    text: str,
+    caption: str,
+    seed: int,
+    *,
+    use_reference: bool = True,
+    duration_scale: float | None = None,
 ) -> SamplingRequest:
     gen = profile.generation
-    reference = str(profile.reference_wav) if profile.reference_wav else None
+    reference = (
+        str(profile.reference_wav)
+        if use_reference and profile.reference_wav is not None
+        else None
+    )
     return SamplingRequest(
         text=text,
         caption=caption,
@@ -101,7 +126,7 @@ def build_sampling_request(
         cfg_guidance_mode=str(gen["cfg_guidance_mode"]),
         cfg_min_t=float(gen["cfg_min_t"]),
         cfg_max_t=float(gen["cfg_max_t"]),
-        duration_scale=float(gen["duration_scale"]),
+        duration_scale=float(gen["duration_scale"] if duration_scale is None else duration_scale),
         t_schedule_mode=str(gen["t_schedule_mode"]),
         trim_tail=bool(gen["trim_tail"]),
         seed=seed,
@@ -116,13 +141,26 @@ def synthesize_audio(
     chunks = chunk_text(text, int(profile.chunk_chars or 120))
     if not chunks:
         raise ValueError("text is empty after normalization")
+    use_reference = use_reference_for(profile, text)
+    duration_scale = (
+        profile.short_text_duration_scale
+        if not use_reference and profile.short_text_duration_scale is not None
+        else None
+    )
     audios: list[torch.Tensor] = []
     seeds: list[int] = []
     sample_rate = 48000
     stride = int(gen.get("seed_stride", 0))
     for index, chunk in enumerate(chunks):
         result = runtime.synthesize(
-            build_sampling_request(profile, chunk, caption, profile.seed + index * stride)
+            build_sampling_request(
+                profile,
+                chunk,
+                caption,
+                profile.seed + index * stride,
+                use_reference=use_reference,
+                duration_scale=duration_scale,
+            )
         )
         audio = result.audio.detach().to(device="cpu", dtype=torch.float32)
         if audio.ndim == 1:
@@ -168,4 +206,5 @@ __all__ = [
     "load_profile",
     "synthesize",
     "synthesize_audio",
+    "use_reference_for",
 ]

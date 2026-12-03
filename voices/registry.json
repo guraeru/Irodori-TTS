@@ -8,7 +8,7 @@
       "display_name": "古明地こいし",
       "description": "明るく愛嬌のある少女の声。無邪気で好奇心旺盛、いたずらっぽく楽しそうに話す。軽やかで弾力のある発声で、ときどき不思議な間が混じる。",
       "status": "adopted",
-      "preset_version": "1.2.0",
+      "preset_version": "1.2.1",
       "preset": "voices/koishi/preset.json",
       "tag": "koishi-n4",
       "adopted_at": "2026-11-30"
@@ -18,7 +18,7 @@
       "display_name": "霧雨魔理沙",
       "description": "17歳くらいの明るく自然な少女の声。ややボーイッシュで芯があり、自由奔放で負けず嫌い。堂々と元気に話す。",
       "status": "adopted",
-      "preset_version": "1.0.1",
+      "preset_version": "1.0.2",
       "preset": "voices/marisa/preset.json",
       "campaign": "voices/marisa_candidate/age17_confidence.json",
       "adopted_at": "2026-12-03",

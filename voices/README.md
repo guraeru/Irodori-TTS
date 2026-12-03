@@ -8,11 +8,11 @@
 | パス | 内容 |
 | --- | --- |
 | `registry.json` | 公開するvoiceの唯一の定義（voice_id / 表示名 / status / preset） |
-| `koishi/preset.json` | こいし（採用 v1.2.0・理想声参照あり。ブリッジの既定voice） |
+| `koishi/preset.json` | こいし（採用 v1.2.1・理想声参照あり。ブリッジの既定voice） |
 | `koishi/reference/koishi_ideal_mid8.wav` | 理想形セリフの4〜12秒（話者条件付け用） |
 | `koishi_candidate_n4/preset.json` | こいしN4の履歴（v1.0.0・参照なし。記録用） |
 | `koishi/presets.json` | こいしの探索用プリセット（5パターン） |
-| `marisa/preset.json` | 霧雨魔理沙（採用 T1c v1.0.1。話者参照あり） |
+| `marisa/preset.json` | 霧雨魔理沙（採用 T1c v1.0.2。話者参照あり） |
 | `marisa_candidate/` | 魔理沙の試聴キャンペーン（採用済み・履歴） |
 | `<voice_id>/preset.json` | 採用する確定プリセット |
 
@@ -36,7 +36,7 @@
       "display_name": "古明地こいし",
       "description": "…",
       "status": "adopted",
-      "preset_version": "1.2.0",
+      "preset_version": "1.2.1",
       "preset": "voices/koishi/preset.json",
       "tag": "koishi-n4"
     },
@@ -45,7 +45,7 @@
       "display_name": "霧雨魔理沙",
       "description": "…",
       "status": "adopted",
-      "preset_version": "1.0.1",
+      "preset_version": "1.0.2",
       "preset": "voices/marisa/preset.json",
       "tag": "marisa"
     }
@@ -55,8 +55,10 @@
 
 - `preset` はモデル・caption・seed・生成パラメータを含むJSON。
 - `generation.chunk_chars` で1回の生成チャンク長を指定（既定90）。長文を1チャンクで生成すると約30秒の学習上限に近づき、12–16kHzの金属的なノイズが増える。こいし/魔理沙は90。
+- `generation.reference_min_chars` を超える長さのテキストだけ話者参照を使う（こいし/魔理沙は30文字）。短い効果音は参照をスキップして高域の破裂音を保つ。
+- `generation.short_text_duration_scale` は参照をスキップした短いテキストの尺補正（1.0）。
 - `speaker_reference` をプリセットに入れると、そのWAVが話者条件付けに使われる（相対パスはプリセット基準）。
-  - こいし v1.2.0 は理想形セリフの4〜12秒を参照。marisa v1.0.1（T1c）も参照あり。
+  - こいし v1.2.1 は理想形セリフの4〜12秒を参照。marisa v1.0.2（T1c）も参照あり。
   - こいしは `duration_scale: 0.90` で参照条件の尺伸びを補正。
   - 旧N4の `reference_wav` は記録用。条件付けには使わない。
 - `tag` は互換用の `X-Voice` ヘッダー値（省略時は voice_id）。

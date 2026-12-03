@@ -5,7 +5,7 @@
   "display_name": "古明地こいし",
   "description": "明るく愛嬌のある少女の声。無邪気で好奇心旺盛、いたずらっぽく楽しそうに話す。軽やかで弾力のある発声で、ときどき不思議な間が混じる。",
   "name": "こいし（理想声参照・安定化 v1.2.0）",
-  "preset_version": "1.2.0",
+  "preset_version": "1.2.1",
   "created_at": "2026-12-04",
   "selected_from": {
     "ideal_text": "ふふ、知ってたよ。無意識に分かっちゃうもん。お兄ちゃんがきゅんきゅんするなら、いくらでも取り合ってあげる。……でも最後に勝つのは私だよ、お兄ちゃん",
@@ -32,6 +32,8 @@
     "pause_seconds": 0.4,
     "seed_stride": 0,
     "chunk_chars": 90,
+    "reference_min_chars": 30,
+    "short_text_duration_scale": 1.0,
     "conditioning": "VoiceDesign + speaker reference"
   },
   "model": {
@@ -50,6 +52,8 @@
     "理想形セリフの声質を話者参照として固定し、テキストによる声質変化を抑える。",
     "duration_scale 0.90 で参照条件による尺の伸びを補正（理想セリフは約15秒を維持）。",
     "chunk_chars 90（長文の金属感対策）。",
+    "reference_min_chars 30: 短い効果音（キス音・息・笑い）は参照をスキップし、K0相当の高域を保つ。",
+    "short_text_duration_scale 1.0: 参照スキップ時の尺補正。",
     "koishi_candidate_n4/preset.json（K0・参照なし）は履歴として残す。",
     "参照WAVは理想形セリフの4〜12秒区間（元ファイルは outputs/timbre_check/2026-12-04_0039）。"
   ]

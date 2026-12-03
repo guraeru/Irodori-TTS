@@ -26,14 +26,14 @@
 
 | voice_id | 表示名 | 状態 | preset_version | 備考 |
 | --- | --- | --- | --- | --- |
-| `koishi` | 古明地こいし | adopted（既定） | 1.2.0 | 理想声参照あり・seed固定 |
-| `marisa` | 霧雨魔理沙 | adopted | 1.0.1 | T1c。話者参照あり・seed 20261201 |
+| `koishi` | 古明地こいし | adopted（既定） | 1.2.1 | 理想声参照あり・seed固定 |
+| `marisa` | 霧雨魔理沙 | adopted | 1.0.2 | T1c。話者参照あり・seed 20261201 |
 
 `default_voice_id` は `koishi`。`voice_id` を省略するとこいし。
 
-> 2026-12-04: こいし v1.2.0。理想形セリフの声を話者参照に固定し、`duration_scale=0.90` で尺を維持。
-> 長文は `chunk_chars=90`。`X-Chunks` が2以上になる場合がある。
-> Muse側の音声キャッシュは `preset_version` をキーに含めて、旧版（1.0.x / 1.0.1）の音声を破棄してください。
+> 2026-12-04: こいし v1.2.1。理想形セリフの声を話者参照に固定し、`duration_scale=0.90` で尺を維持。
+> 30文字未満の効果音（キス音・息・笑い）は参照をスキップして高域を保つ。長文は `chunk_chars=90`。
+> `X-Chunks` が2以上になる場合がある。Muse側の音声キャッシュは `preset_version` をキーに含めて旧版を破棄してください。
 
 ## API
 
@@ -48,7 +48,7 @@
       "display_name": "古明地こいし",
       "description": "明るく愛嬌のある少女の声。…",
       "status": "adopted",
-      "preset_version": "1.2.0",
+      "preset_version": "1.2.1",
       "is_default": true
     },
     {
@@ -56,7 +56,7 @@
       "display_name": "霧雨魔理沙",
       "description": "17歳くらいの明るく自然な少女の声。…",
       "status": "adopted",
-      "preset_version": "1.0.1",
+      "preset_version": "1.0.2",
       "is_default": false
     }
   ]

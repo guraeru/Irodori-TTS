@@ -5,7 +5,7 @@
   "display_name": "霧雨魔理沙",
   "description": "17歳くらいの明るく自然な少女の声。ややボーイッシュで芯があり、自由奔放で負けず嫌い。堂々と元気に話す。",
   "name": "霧雨魔理沙（採用）",
-  "preset_version": "1.0.1",
+  "preset_version": "1.0.2",
   "created_at": "2026-12-03",
   "selected_from": {
     "run": "C:\\Users\\Phant\\Documents\\Irodori-TTS\\outputs\\candidate_auditions\\marisa_age17_conf_2026-12-03_2156",
@@ -47,6 +47,8 @@
     "pause_seconds": 0.35,
     "seed_stride": 0,
     "chunk_chars": 90,
+    "reference_min_chars": 30,
+    "short_text_duration_scale": 1.0,
     "conditioning": "VoiceDesign + optional speaker reference"
   },
   "model": {
@@ -60,6 +62,9 @@
   "notes": [
     "試聴ページで選ばれた候補を確定したもの。",
     "既定声（default_voice_id）は変更していない。",
-    "参照WAVは話者条件付け用の音声のコピー（元ファイルは不変）。"
+    "参照WAVは話者条件付け用の音声のコピー（元ファイルは不変）。",
+    "reference_min_chars 30: 短い効果音は参照をスキップして高域を保つ。",
+    "short_text_duration_scale 1.0: 参照スキップ時の尺補正。",
+    "chunk_chars 90: 長文の金属感対策。"
   ]
 }
